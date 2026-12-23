@@ -1,0 +1,33 @@
+{
+  "name": "iota-research",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Iota — MCP-powered Chromium extension and local research workspace for structured AI browser research and dataset collection",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "browser-research",
+    "chromium-extension",
+    "dataset-collection",
+    "ai-agent"
+  ],
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@iota-research/shared && npm run build --workspace=@iota-research/workspace && npm run build --workspace=@iota-research/mcp-server && npm run build --workspace=@iota-research/extension",
+    "test": "npm run test --workspace=@iota-research/workspace && npm run test --workspace=@iota-research/mcp-server && npm run test --workspace=@iota-research/extension",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "setup": "npm run install-native-host --workspace=@iota-research/mcp-server",
+    "token": "npm run token --workspace=@iota-research/mcp-server",
+    "demo": "node packages/mcp-server/dist/demo.js",
+    "package:extension": "node scripts/package-extension.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

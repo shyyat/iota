@@ -1,0 +1,19 @@
+{
+  "name": "@iota-research/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test dist-tests/tests/*.test.js"
+  },
+  "dependencies": {
+    "@iota-research/shared": "*"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.315",
+    "esbuild": "^0.25.2",
+    "linkedom": "^0.18.15"
+  }
+}

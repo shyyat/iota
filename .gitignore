@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-tests
+dist-release
+.research-data
+*.log
+.DS_Store

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iota — Local Research Bridge</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div>
+          <h1>Iota</h1>
+          <p class="subtitle">Local Research Bridge</p>
+        </div>
+        <span id="connBadge" class="badge badge-disconnected">Disconnected</span>
+      </header>
+
+      <div id="errorBanner" class="banner banner-error hidden"></div>
+      <div id="infoBanner" class="banner banner-info hidden"></div>
+
+      <section class="card">
+        <h2>Session</h2>
+        <div id="sessionEmpty" class="muted">No active research session.</div>
+        <div id="sessionDetails" class="hidden">
+          <div class="kv"><span>Topic</span><strong id="sessionTopic">-</strong></div>
+          <div class="kv"><span>Session ID</span><code id="sessionId">-</code></div>
+          <div class="kv"><span>Status</span><span id="sessionStatus">-</span></div>
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-value" id="collectedCount">0</span>
+              <span class="stat-label">Collected</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="discardedCount">0</span>
+              <span class="stat-label">Discarded</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="sourceCount">0</span>
+              <span class="stat-label">Sources</span>
+            </div>
+          </div>
+        </div>
+        <div class="kv activity-row">
+          <span>Activity</span>
+          <span id="activityText">Idle</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Research Document &amp; Exports</h2>
+        <div class="actions-row">
+          <button id="viewDocBtn" type="button">View Research Document</button>
+          <button id="refreshBtn" type="button" class="secondary">Refresh</button>
+        </div>
+        <div class="export-grid">
+          <button data-export="json" type="button" class="secondary">Export JSON</button>
+          <button data-export="jsonl" type="button" class="secondary">Export JSONL</button>
+          <button data-export="csv" type="button" class="secondary">Export CSV</button>
+          <button data-export="markdown" type="button" class="secondary">Export Markdown</button>
+        </div>
+        <div id="docPanel" class="doc-panel hidden">
+          <div class="doc-toolbar">
+            <span>research-log.md</span>
+            <button id="copyDocBtn" type="button" class="small">Copy</button>
+          </div>
+          <pre id="docContent"></pre>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>MCP Bridge Connection</h2>
+        <form id="configForm" class="config-form">
+          <label>
+            WebSocket URL
+            <input id="bridgeUrlInput" type="text" placeholder="ws://127.0.0.1:17392" required />
+          </label>
+          <label>
+            Auth Token (auto-fetched via Native Messaging, or from <code>npm run token</code>)
+            <input id="bridgeTokenInput" type="password" placeholder="Auto-fetched or paste token" />
+          </label>
+          <div class="actions-row">
+            <button type="submit">Save &amp; Connect</button>
+            <button id="reconnectBtn" type="button" class="secondary">Reconnect</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
